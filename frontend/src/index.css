@@ -1,0 +1,313 @@
+@import "tailwindcss" source("../");
+@source "../index.html";
+@source "./";
+@import "@xyflow/react/dist/style.css";
+
+@layer base {
+  :root,
+  [data-theme="dark"] {
+    --font-sans: "Plus Jakarta Sans", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Telugu", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Default Dark Theme: Charcoal & near-black main surfaces */
+    --tc-canvas: #0c0d10;
+    --tc-panel: #14161b;
+    --tc-card: #1a1d23;
+    --tc-subcard: #111317;
+    --tc-hover: #232730;
+    --tc-border: #282c36;
+    --tc-border-strong: #3b404e;
+    --tc-text: #f3f4f6;
+    --tc-text-soft: #d5d9e0;
+    --tc-text-muted: #9da4b0;
+    --tc-text-faint: #767d8a;
+
+    /* Restrained orange/coral for selected navigation, workflow connections & primary actions */
+    --tc-accent: #ec7442;
+    --tc-accent-btn: #d15324;
+    --tc-accent-btn-hover: #bc461b;
+    --tc-accent-btn-text: #ffffff;
+    --tc-accent-soft: rgba(236, 116, 66, 0.13);
+    --tc-accent-border: rgba(236, 116, 66, 0.36);
+
+    --tc-path: #ec7442;
+    --tc-path-bg: rgba(236, 116, 66, 0.12);
+    --tc-path-border: rgba(236, 116, 66, 0.38);
+
+    --tc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+    /* Muted semantic statuses */
+    --tc-ok-text: #46b586;
+    --tc-ok-bg: rgba(70, 181, 134, 0.11);
+    --tc-ok-border: rgba(70, 181, 134, 0.30);
+
+    --tc-warn-text: #dfa13b;
+    --tc-warn-bg: rgba(223, 161, 59, 0.11);
+    --tc-warn-border: rgba(223, 161, 59, 0.32);
+
+    --tc-err-text: #df6962;
+    --tc-err-bg: rgba(223, 105, 98, 0.11);
+    --tc-err-border: rgba(223, 105, 98, 0.32);
+
+    --tc-info-text: #74b0df;
+    --tc-info-bg: rgba(116, 176, 223, 0.11);
+    --tc-info-border: rgba(116, 176, 223, 0.30);
+
+    --tc-graph-bg: #101216;
+    --tc-graph-grid: #22252e;
+    --tc-graph-mask: rgba(12, 13, 16, 0.78);
+    --tc-replay-bg: #15181e;
+
+    /* Always-white left sidebar tokens in both Dark & Light themes */
+    --tc-sidebar-bg: #ffffff;
+    --tc-sidebar-subcard: #f6f5f1;
+    --tc-sidebar-hover: #f1efe9;
+    --tc-sidebar-border: #e5e2da;
+    --tc-sidebar-border-strong: #d1cdc2;
+    --tc-sidebar-text: #16181d;
+    --tc-sidebar-muted: #585e6b;
+    --tc-sidebar-faint: #737a87;
+    --tc-sidebar-accent: #c44b1d;
+    --tc-sidebar-accent-soft: rgba(196, 75, 29, 0.10);
+    --tc-sidebar-accent-border: rgba(196, 75, 29, 0.34);
+
+    color-scheme: dark;
+  }
+
+  [data-theme="light"] {
+    /* Warm grey & crisp white secondary surfaces */
+    --tc-canvas: #f3f2ee;
+    --tc-panel: #ffffff;
+    --tc-card: #ffffff;
+    --tc-subcard: #f7f6f2;
+    --tc-hover: #eeece5;
+    --tc-border: #e3e0d7;
+    --tc-border-strong: #c8c3b6;
+    --tc-text: #16181d;
+    --tc-text-soft: #313640;
+    --tc-text-muted: #5b616e;
+    --tc-text-faint: #737986;
+
+    --tc-accent: #c44b1d;
+    --tc-accent-btn: #c44b1d;
+    --tc-accent-btn-hover: #ab3f16;
+    --tc-accent-btn-text: #ffffff;
+    --tc-accent-soft: rgba(196, 75, 29, 0.10);
+    --tc-accent-border: rgba(196, 75, 29, 0.34);
+
+    --tc-path: #c44b1d;
+    --tc-path-bg: rgba(196, 75, 29, 0.09);
+    --tc-path-border: rgba(196, 75, 29, 0.32);
+
+    --tc-shadow-sm: 0 1px 2px rgba(22, 24, 29, 0.05);
+
+    --tc-ok-text: #176940;
+    --tc-ok-bg: #eef7f2;
+    --tc-ok-border: #a5d5bc;
+
+    --tc-warn-text: #8c5400;
+    --tc-warn-bg: #fef7ea;
+    --tc-warn-border: #e5c074;
+
+    --tc-err-text: #a92820;
+    --tc-err-bg: #fdf1f0;
+    --tc-err-border: #e8afab;
+
+    --tc-info-text: #16598a;
+    --tc-info-bg: #eff6fb;
+    --tc-info-border: #a2cae5;
+
+    --tc-graph-bg: #f8f7f3;
+    --tc-graph-grid: #dedbd2;
+    --tc-graph-mask: rgba(243, 242, 238, 0.78);
+    --tc-replay-bg: #f7f4f0;
+
+    --tc-sidebar-bg: #ffffff;
+    --tc-sidebar-subcard: #f6f5f1;
+    --tc-sidebar-hover: #f1efe9;
+    --tc-sidebar-border: #e5e2da;
+    --tc-sidebar-border-strong: #d1cdc2;
+    --tc-sidebar-text: #16181d;
+    --tc-sidebar-muted: #585e6b;
+    --tc-sidebar-faint: #737a87;
+    --tc-sidebar-accent: #c44b1d;
+    --tc-sidebar-accent-soft: rgba(196, 75, 29, 0.10);
+    --tc-sidebar-accent-border: rgba(196, 75, 29, 0.34);
+
+    color-scheme: light;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--tc-canvas);
+    color: var(--tc-text);
+    line-height: 1.5;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--tc-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--tc-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tc-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tc-border-strong);
+}
+
+/* React Flow theme overrides */
+.react-flow__controls {
+  background: var(--tc-panel) !important;
+  border: 1px solid var(--tc-border) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.react-flow__controls-button {
+  background: var(--tc-panel) !important;
+  border-bottom: 1px solid var(--tc-border) !important;
+  color: var(--tc-text-muted) !important;
+  fill: var(--tc-text-muted) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--tc-hover) !important;
+  color: var(--tc-accent) !important;
+  fill: var(--tc-accent) !important;
+}
+
+.react-flow__minimap {
+  background: var(--tc-subcard) !important;
+  border: 1px solid var(--tc-border) !important;
+  border-radius: 8px !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+@keyframes tcFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Single-shot subtle orange pulse triggered only on state/selection change */
+@keyframes tcPathPulseOnce {
+  0% {
+    stroke-dashoffset: 32;
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+}
+
+.tc-path-pulse-once {
+  stroke-dasharray: 8 6;
+  animation: tcPathPulseOnce 900ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.tc-view-enter {
+  animation: tcFadeSlideIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tc-stagger > * {
+  animation: tcFadeSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tc-stagger > *:nth-child(1) { animation-delay: 15ms; }
+.tc-stagger > *:nth-child(2) { animation-delay: 45ms; }
+.tc-stagger > *:nth-child(3) { animation-delay: 75ms; }
+.tc-stagger > *:nth-child(4) { animation-delay: 105ms; }
+.tc-stagger > *:nth-child(5) { animation-delay: 135ms; }
+.tc-stagger > *:nth-child(6) { animation-delay: 165ms; }
+
+.tc-surface {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 20px -14px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] .tc-surface {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 24px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* Lighter slate-grey highlight surface (consistent across all pages) */
+.tc-charcoal-surface {
+  background-color: #363c48;
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.28);
+}
+
+.tc-card-interactive {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 16px -12px rgba(15, 23, 42, 0.07);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.tc-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 12px 24px -12px rgba(15, 23, 42, 0.13);
+}
+
+[data-theme="dark"] .tc-card-interactive {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 18px -12px rgba(0, 0, 0, 0.48);
+}
+
+[data-theme="dark"] .tc-card-interactive:hover {
+  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.5), 0 14px 28px -12px rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-view-enter,
+  .tc-stagger > *,
+  .tc-path-pulse-once {
+    animation: none !important;
+  }
+  .tc-card-interactive:hover {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
